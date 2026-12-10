@@ -1,0 +1,98 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Heart Care Center – Multispeciality Hospital Trust, Jaipur{% endblock %}</title>
+  <meta name="description" content="{% block description %}Heart Care Center, a multispeciality hospital in Jaipur offering cardiac care, 24x7 emergency services and specialist consultations.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.css" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}?v=14" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+<nav class="navbar navbar-expand-lg fixed-top hc-nav" id="mainNav">
+  <div class="container-fluid px-3 px-lg-4 px-xl-5">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+      <img src="{% static 'images/logo-emblem.png' %}" alt="Heart Care Center Logo" class="nav-logo">
+      <span>HEART CARE CENTER</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#doctors">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#departments">Departments</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#facilities">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#expertise">Expertise</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ nav_prefix }}#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+<div class="container flash-wrap">
+  {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show rounded-4" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer class="hc-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="footer-title"><i class="fa-solid fa-heart-pulse"></i> HEART CARE CENTER</h5>
+        <p class="small mb-2">Multispeciality Hospital Trust &amp; Clinic, providing patient-focused cardiac and multispeciality care in Jaipur.</p>
+        <p class="small mb-0 opacity-75">Official Diagnostics Partner: Dr. B. Lal Clinical Laboratory</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <ul class="list-unstyled small">
+          <li><a href="{{ nav_prefix }}#about">About Us</a></li>
+          <li><a href="{{ nav_prefix }}#doctors">Doctors</a></li>
+          <li><a href="{{ nav_prefix }}#departments">Departments</a></li>
+          <li><a href="{{ nav_prefix }}#facilities">Facilities</a></li>
+          <li><a href="{{ nav_prefix }}#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6>Emergency Contact</h6>
+        {% for phone in hospital.phones %}
+          <p class="small mb-1"><a href="tel:{{ phone|cut:' '|cut:'-' }}">{{ phone }}</a></p>
+        {% endfor %}
+        <p class="small">{{ hospital.address }}</p>
+      </div>
+    </div>
+    <hr class="opacity-25">
+    <p class="small text-center mb-0">&copy; 2026 Heart Care Center – Multispeciality Hospital Trust. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="float-btns">
+  <a class="float-btn wa" href="https://wa.me/{{ hospital.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <a class="float-btn call" href="tel:+917742162665" aria-label="Call the hospital"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.js"></script>
+<script src="{% static 'js/main.js' %}?v=5"></script>
+</body>
+</html>

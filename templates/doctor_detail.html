@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ doctor.name }} – Heart Care Center{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4">
+        <div class="detail-photo">
+          {% if doctor.photo %}<img src="{{ doctor.photo.url }}" alt="{{ doctor.name }}">{% else %}<i class="fa-solid fa-user-doctor"></i>{% endif %}
+        </div>
+      </div>
+      <div class="col-md-8">
+        {% if doctor.department %}<p class="eyebrow mb-1">{{ doctor.department.name }}</p>{% endif %}
+        <h1 class="section-title">{{ doctor.name }}</h1>
+        {% if doctor.qualifications %}<p class="fw-semibold">{{ doctor.qualifications }}</p>{% endif %}
+        {% if doctor.designation %}<p>{{ doctor.designation }}</p>{% endif %}
+        {% if doctor.specialization %}<p>{{ doctor.specialization }}</p>{% endif %}
+        {% if doctor.experience %}<p><i class="fa-solid fa-award"></i> {{ doctor.experience }} experience</p>{% endif %}
+        <a class="btn btn-hc-light" href="/#contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% if doctor.introduction %}
+<section class="section">
+  <div class="container" style="max-width: 800px;">
+    <h2 class="h4 mb-3">Professional profile</h2>
+    <p class="lead">{{ doctor.introduction }}</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+databases:
+  - name: heart-care-center-db
+    plan: free
+    databaseName: heart_care_center
+    user: heart_care_user
+
+services:
+  - type: web
+    name: heart-care-center
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: heart-care-center-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: PYTHON_VERSION
+        value: "3.12.8"
