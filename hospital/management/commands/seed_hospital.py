@@ -1,32 +1,30 @@
 from django.core.management.base import BaseCommand
 
-from hospital.models import Department, Doctor, Facility
+from hospital.models import Department, Doctor, Facility, GalleryImage
 
 DEPARTMENTS = [
-    ("Cardiology", "fa-solid fa-heart-pulse", "Heart care, angiography, angioplasty and ECHO."),
-    ("Obstetrics & Gynecology", "fa-solid fa-person-pregnant", "Women's health, obstetric and gynecological care."),
-    ("Orthopedics", "fa-solid fa-bone", "Joint replacement and arthroscopy."),
-    ("Physiotherapy", "fa-solid fa-person-walking", "Manual physiotherapy and rehabilitation."),
-    ("Clinical Dietetics & Nutrition", "fa-solid fa-apple-whole", "Diet planning and nutrition guidance."),
-    ("Diabetes & Thyroid Care", "fa-solid fa-droplet", "Diabetes and thyroid management."),
-    ("General Medical Consultation", "fa-solid fa-user-doctor", "General medical consultations."),
+    ("Cardiology & Heart Care", "fa-solid fa-heart-pulse", "Dedicated cardiologist consultation, ECG, ECHO, and comprehensive heart disease management."),
+    ("Free OPD, ECG & RBS", "fa-solid fa-hand-holding-medical", "Complimentary OPD consultation, ECG, and Random Blood Sugar (RBS) screening at Heart Care Center."),
+    ("Interventional Cardiology", "fa-solid fa-heart-circle-check", "Angiography, coronary angioplasty (heart stenting), pacemaker, and cardiac emergency care."),
+    ("Cardiac Diagnostics", "fa-solid fa-wave-square", "ECG, ECHO, TMT, Color Doppler, Digital X-Ray, and discounted lab tests with B Lal Path Lab."),
 ]
 
 FACILITIES = [
     ("24×7 Emergency Facility", "fa-solid fa-truck-medical"),
+    ("Free OPD Consultation", "fa-solid fa-user-doctor"),
+    ("Free ECG", "fa-solid fa-wave-square"),
+    ("Free RBS (Blood Sugar)", "fa-solid fa-droplet"),
     ("Angiography", "fa-solid fa-heart-pulse"),
     ("Angioplasty", "fa-solid fa-heart-circle-check"),
-    ("ECG", "fa-solid fa-wave-square"),
     ("ECHO", "fa-solid fa-stethoscope"),
     ("T.M.T.", "fa-solid fa-person-running"),
     ("CT", "fa-solid fa-circle-dot"),
     ("All Blood Investigations", "fa-solid fa-vials"),
     ("Color Doppler", "fa-solid fa-circle-nodes"),
     ("Digital X-Ray", "fa-solid fa-x-ray"),
-    ("Endoscopy", "fa-solid fa-microscope"),
 ]
 
-# Data taken from the hospital brief and official center flyer.
+# Dedicated Cardiology Center led by Dr. Rajesh Kumar Pandey.
 DOCTORS = [
     dict(
         name="Dr. Rajesh Kumar Pandey",
@@ -34,7 +32,7 @@ DOCTORS = [
         designation="HOD Cardiology Dept., Metro Mas Hospital, Jaipur",
         specialization="Cardiology & Interventional Heart Care",
         experience="22+ Years",
-        department="Cardiology",
+        department="Cardiology & Heart Care",
         photo="doctors/dr-rajesh-kumar-pandey.jpg",
         introduction=(
             "HOD Cardiology Dept., Metro Mas Hospital, Jaipur. "
@@ -44,66 +42,75 @@ DOCTORS = [
             "Ex. Consultant Cardiologist, Fortis Hospital, Jaipur."
         ),
     ),
+]
+
+GALLERY_IMAGES = [
     dict(
-        name="Dr. Nirmala Yaduvanshi",
-        qualifications="MBBS, MS (Obstetrician & Gynecologist)",
-        designation="Infertility Specialist & Laparoscopic Surgeon",
-        specialization="Obstetrics & Gynecology, Infertility, Laparoscopic Surgery",
-        experience="17+ Years",
-        department="Obstetrics & Gynecology",
-        photo="doctors/dr-nirmala-yaduvanshi.jpg",
+        image="gallery/hospital-building.jpg",
+        category=GalleryImage.Category.INFRASTRUCTURE,
+        caption="Heart Care Center – Hospital Building",
     ),
     dict(
-        name="DTN. Prachi Pandey",
-        qualifications="Clinical Dietician & Nutrition",
-        designation="Chairman · Clinical Dietician & Nutrition",
-        specialization="Clinical Dietetics & Nutrition",
-        department="Clinical Dietetics & Nutrition",
-        photo="doctors/dtn-prachi-pandey.jpg",
-        introduction="Chairman at Heart Care Center – Multispeciality Hospital Trust, specializing in Clinical Dietetics & Nutrition.",
+        image="gallery/diagnostic-lab-area.jpg",
+        category=GalleryImage.Category.DIAGNOSTICS,
+        caption="Diagnostic Laboratory & Sample Collection Area",
     ),
     dict(
-        name="Dr. Parth Sarthi Pandey",
-        qualifications="MBBS – NIMS Medical College, Jaipur",
-        designation="Physician",
-        specialization="General Medical Consultation",
-        department="General Medical Consultation",
-        photo="doctors/dr-parth-sarthi-pandey.jpg",
+        image="gallery/medical-pharmacy-area.jpg",
+        category=GalleryImage.Category.INFRASTRUCTURE,
+        caption="Medical & Pharmacy Area",
     ),
     dict(
-        name="Dr. Avinash Saini (PT)",
-        qualifications="Physiotherapy (PT)",
-        designation="Senior Physiotherapist · Manual Physiotherapist",
-        specialization="Manual Physiotherapy & Rehabilitation",
-        department="Physiotherapy",
-        photo="doctors/dr-avinash-saini.jpg",
+        image="gallery/echo-examination-room.jpg",
+        category=GalleryImage.Category.DIAGNOSTICS,
+        caption="ECHO, Ultrasound & Examination Room",
     ),
     dict(
-        name="Dr. Kashish Bansal",
-        qualifications="MBBS, DNB (Orthopedics)",
-        designation="Orthopedic Surgeon",
-        specialization="Joint Replacement & Arthroscopy",
-        department="Orthopedics",
-        photo="doctors/dr-kashish-bansal.jpg",
+        image="gallery/consultation-area.jpg",
+        category=GalleryImage.Category.ENVIRONMENT,
+        caption="Consultancy Area",
+    ),
+    dict(
+        image="gallery/doctor-consultation-room.jpg",
+        category=GalleryImage.Category.ENVIRONMENT,
+        caption="Doctor Consultation Room",
     ),
 ]
 
 
 class Command(BaseCommand):
-    help = "Load departments, facilities and doctors from the hospital brief and flyer (safe to re-run)."
+    help = "Load cardiology departments, facilities, Dr. Rajesh Kumar Pandey and clinic gallery (safe to re-run)."
 
     def handle(self, *args, **options):
+        dept_names = [name for name, _, _ in DEPARTMENTS]
+        Department.objects.exclude(name__in=dept_names).delete()
         depts = {}
         for order, (name, icon, desc) in enumerate(DEPARTMENTS):
-            obj, _ = Department.objects.update_or_create(name=name, defaults={"icon": icon, "description": desc, "order": order})
+            obj, _ = Department.objects.update_or_create(
+                name=name, defaults={"icon": icon, "description": desc, "order": order, "is_active": True}
+            )
             depts[name] = obj
 
+        facility_names = [name for name, _ in FACILITIES]
+        Facility.objects.exclude(name__in=facility_names).delete()
         for order, (name, icon) in enumerate(FACILITIES):
-            Facility.objects.update_or_create(name=name, defaults={"icon": icon, "order": order})
+            Facility.objects.update_or_create(name=name, defaults={"icon": icon, "order": order, "is_active": True})
 
+        doctor_names = [d["name"] for d in DOCTORS]
+        Doctor.objects.exclude(name__in=doctor_names).delete()
         for order, item in enumerate(DOCTORS):
             d = dict(item)
             dept = depts.get(d.pop("department"))
-            Doctor.objects.update_or_create(name=d.pop("name"), defaults={**d, "department": dept, "order": order})
+            Doctor.objects.update_or_create(
+                name=d.pop("name"), defaults={**d, "department": dept, "order": order, "is_active": True}
+            )
+
+        gallery_paths = [g["image"] for g in GALLERY_IMAGES]
+        GalleryImage.objects.exclude(image__in=gallery_paths).delete()
+        for order, item in enumerate(GALLERY_IMAGES):
+            g = dict(item)
+            GalleryImage.objects.update_or_create(
+                image=g.pop("image"), defaults={**g, "order": order, "is_active": True}
+            )
 
         self.stdout.write(self.style.SUCCESS("Hospital data loaded."))

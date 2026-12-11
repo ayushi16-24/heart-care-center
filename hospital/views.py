@@ -8,6 +8,8 @@ from .models import Department, Doctor, Facility, GalleryImage, SiteStat
 
 
 def _context(enquiry_form=None):
+    gallery = GalleryImage.objects.filter(is_active=True)
+    active_categories = set(gallery.values_list("category", flat=True))
     return {
         "departments": Department.objects.filter(is_active=True),
         "doctors": Doctor.objects.filter(is_active=True),
@@ -19,8 +21,10 @@ def _context(enquiry_form=None):
         "expertise": EXPERTISE,
         "diagnostics_partner": DIAGNOSTICS_PARTNER,
         "why_choose": WHY_CHOOSE,
-        "gallery": GalleryImage.objects.filter(is_active=True),
-        "gallery_categories": GalleryImage.Category.choices,
+        "gallery": gallery,
+        "gallery_categories": [
+            (val, label) for val, label in GalleryImage.Category.choices if val in active_categories
+        ],
         "enquiry_form": enquiry_form if enquiry_form is not None else EnquiryForm(),
     }
 
