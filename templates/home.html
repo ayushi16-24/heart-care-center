@@ -4,6 +4,10 @@
 {% block content %}
 <section class="hero" id="home">
   <div class="hero-backdrop" aria-hidden="true">
+    <div class="hero-bg-media">
+      <img src="{% static 'images/hero-hospital.jpg' %}" alt="" class="hero-bg-img" decoding="async" fetchpriority="high">
+      <span class="hero-bg-scrim"></span>
+    </div>
     <span class="hero-orb hero-orb-1"></span>
     <span class="hero-orb hero-orb-2"></span>
     <span class="hero-grid"></span>
@@ -65,9 +69,35 @@
           </div>
 
           <div class="hero-ecg" aria-hidden="true">
-            <svg viewBox="0 0 360 44" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <path class="ecg-track" d="M0 24 H84 L96 24 L104 12 L114 36 L124 6 L134 38 L142 24 H210 L220 24 L228 14 L236 33 L246 8 L256 36 L264 24 H360"/>
-              <path class="ecg-pulse" d="M0 24 H84 L96 24 L104 12 L114 36 L124 6 L134 38 L142 24 H210 L220 24 L228 14 L236 33 L246 8 L256 36 L264 24 H360"/>
+            <div class="hero-ecg-meta">
+              <span class="hero-ecg-label"><span class="ecg-live-dot"></span> ECG · Lead II</span>
+              <span class="hero-ecg-sub">P-Q-R-S-T</span>
+            </div>
+            <svg viewBox="0 0 400 56" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="ecgSweepGrad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="62%" stop-color="#ffffff" stop-opacity="0.4"/>
+                  <stop offset="93%" stop-color="#ffffff" stop-opacity="1"/>
+                  <stop offset="99%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <mask id="ecgSweepMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="56">
+                  <g class="ecg-sweep-group">
+                    <rect x="-220" y="0" width="220" height="56" fill="url(#ecgSweepGrad)"/>
+                    <rect x="180" y="0" width="220" height="56" fill="url(#ecgSweepGrad)"/>
+                  </g>
+                </mask>
+                <filter id="ecgGlow" x="-5%" y="-25%" width="110%" height="150%">
+                  <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <path class="ecg-track" d="M0 38 H22 C26 38 28 31.5 33 31.5 C38 31.5 40 38 44 38 H62 L67 43.5 L74 6 L81 49 L86 38 H106 C114 38 120 26 128 26 C134 26 137 38 142 38 H222 C226 38 228 31.5 233 31.5 C238 31.5 240 38 244 38 H262 L267 43.5 L274 6 L281 49 L286 38 H306 C314 38 320 26 328 26 C334 26 337 38 342 38 H400"/>
+              <path class="ecg-pulse" mask="url(#ecgSweepMask)" filter="url(#ecgGlow)" d="M0 38 H22 C26 38 28 31.5 33 31.5 C38 31.5 40 38 44 38 H62 L67 43.5 L74 6 L81 49 L86 38 H106 C114 38 120 26 128 26 C134 26 137 38 142 38 H222 C226 38 228 31.5 233 31.5 C238 31.5 240 38 244 38 H262 L267 43.5 L274 6 L281 49 L286 38 H306 C314 38 320 26 328 26 C334 26 337 38 342 38 H400"/>
+              <path class="ecg-pulse-core" mask="url(#ecgSweepMask)" d="M0 38 H22 C26 38 28 31.5 33 31.5 C38 31.5 40 38 44 38 H62 L67 43.5 L74 6 L81 49 L86 38 H106 C114 38 120 26 128 26 C134 26 137 38 142 38 H222 C226 38 228 31.5 233 31.5 C238 31.5 240 38 244 38 H262 L267 43.5 L274 6 L281 49 L286 38 H306 C314 38 320 26 328 26 C334 26 337 38 342 38 H400"/>
             </svg>
           </div>
 
@@ -80,7 +110,12 @@
               </div>
             </div>
             <div class="hero-pillar">
-              <div class="hero-pillar-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+              <div class="hero-pillar-icon hero-pillar-icon-ecg" aria-hidden="true">
+                <svg viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path class="pillar-heart" d="M14 21s-9.5-5.7-9.5-12.1A5.2 5.2 0 0 1 14 5.8a5.2 5.2 0 0 1 9.5 3.1C23.5 15.3 14 21 14 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path class="pillar-ecg-line" d="M2 12.6h5.5l1.3-1.4 1.2 1.4h1.3l1.1 2.2 1.7-6.6 1.6 7.8 1.2-3.4h1.7l1.2-1.8 1.3 1.8H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
               <div>
                 <div class="hero-pillar-title">Free ECG</div>
                 <div class="hero-pillar-sub">Instant Cardiac Screening</div>
@@ -292,24 +327,34 @@
   <div class="container">
     <p data-aos="fade-up" class="eyebrow text-center">Gallery</p>
     <h2 data-aos="fade-up" class="section-title text-center">Inside Heart Care Center</h2>
-    <div class="gallery-filters text-center mb-4 d-flex flex-wrap justify-content-center gap-2">
-      <button type="button" class="btn btn-hc-outline btn-sm active" data-filter="all">All</button>
-      {% for value, label in gallery_categories %}
-      <button type="button" class="btn btn-hc-outline btn-sm" data-filter="{{ value }}">{{ label }}</button>
-      {% endfor %}
-    </div>
     {% if gallery %}
-    <div class="row g-3">
-      {% for img in gallery %}
-      <div class="col-6 col-md-4 gallery-item" data-category="{{ img.category }}">
-        <a href="{{ img.image.url }}" class="gallery-link" data-lightbox data-caption="{{ img.caption }}">
-          <img src="{{ img.image.url }}" alt="{{ img.caption|default:img.get_category_display }}" loading="lazy">
+    <div class="row g-4 mt-2">
+      {% for img in gallery|slice:":3" %}
+      <div class="col-md-4 gallery-item" data-aos="fade-up">
+        <a href="{{ img.image.url }}" class="gallery-card" data-lightbox data-caption="{{ img.caption|default:img.get_category_display }}">
+          <div class="gallery-card-media">
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:img.get_category_display }}" loading="lazy">
+            <span class="gallery-card-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </div>
+          <div class="gallery-card-body">
+            <span class="gallery-card-tag">{{ img.get_category_display }}</span>
+            <h3 class="gallery-card-title h6 mb-0">{{ img.caption|default:img.get_category_display }}</h3>
+          </div>
         </a>
       </div>
       {% endfor %}
     </div>
+    <div class="text-center mt-4">
+      <a class="btn btn-hc" href="{% url 'gallery' %}">
+        <span>View Full Gallery{% if gallery|length > 3 %} ({{ gallery|length }} Photos){% endif %}</span>
+        <i class="fa-solid fa-arrow-right ms-2"></i>
+      </a>
+    </div>
     {% else %}
-    <p class="text-center text-muted">Hospital photographs will appear here once they are added in the admin.</p>
+    <p class="text-center text-muted mb-3">Hospital photographs will appear here once they are added in the admin.</p>
+    <div class="text-center">
+      <a class="btn btn-hc-outline" href="{% url 'gallery' %}">Open Gallery Page →</a>
+    </div>
     {% endif %}
   </div>
 </section>
@@ -317,9 +362,20 @@
 <div class="modal fade" id="lightbox" tabindex="-1" aria-label="Image preview">
   <div class="modal-dialog modal-dialog-centered modal-xl">
     <div class="modal-content bg-transparent border-0">
-      <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
-      <img id="lightboxImg" class="img-fluid rounded-4" alt="">
-      <p id="lightboxCaption" class="text-white text-center mt-2"></p>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span id="lightboxCounter" class="text-white-50 small fw-semibold"></span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="lightbox-stage position-relative text-center">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightboxImg" class="img-fluid rounded-4 lightbox-img" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <p id="lightboxCaption" class="text-white text-center mt-3 mb-0 fw-semibold"></p>
     </div>
   </div>
 </div>

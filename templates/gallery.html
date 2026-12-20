@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Gallery – Heart Care Center, Jaipur{% endblock %}
+{% block description %}Explore photographs of Heart Care Center's infrastructure, diagnostic facilities, pharmacy, ECHO &amp; examination room, and patient consultation areas in Vaishali Nagar, Jaipur.{% endblock %}
+
+{% block content %}
+<section class="detail-hero gallery-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb gallery-breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+      </ol>
+    </nav>
+    <div class="row align-items-end g-3">
+      <div class="col-lg-8">
+        <p class="eyebrow mb-2">Gallery</p>
+        <h1 class="section-title mb-2">Inside Heart Care Center</h1>
+        <p class="lead mb-0 opacity-90" style="max-width: 42rem;">
+          Take a closer look at our dedicated cardiology facility, diagnostic spaces, pharmacy, and welcoming patient consultation areas in Vaishali Nagar, Jaipur.
+        </p>
+      </div>
+      {% if gallery %}
+      <div class="col-lg-4 text-lg-end">
+        <span class="gallery-count-pill">
+          <i class="fa-regular fa-images me-2"></i>{{ gallery|length }} Photo{{ gallery|length|pluralize }}
+        </span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if gallery %}
+    <div class="gallery-filters text-center mb-4 d-flex flex-wrap justify-content-center gap-2" role="group" aria-label="Filter gallery by category">
+      <button type="button" class="btn btn-hc-outline btn-sm active" data-filter="all">All</button>
+      {% for value, label in gallery_categories %}
+      <button type="button" class="btn btn-hc-outline btn-sm" data-filter="{{ value }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4" id="galleryGrid">
+      {% for img in gallery %}
+      <div class="col-sm-6 col-lg-4 gallery-item" data-category="{{ img.category }}" data-aos="fade-up">
+        <a href="{{ img.image.url }}" class="gallery-card" data-lightbox data-caption="{{ img.caption|default:img.get_category_display }}">
+          <div class="gallery-card-media">
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:img.get_category_display }}" loading="lazy">
+            <span class="gallery-card-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </div>
+          <div class="gallery-card-body">
+            <span class="gallery-card-tag">{{ img.get_category_display }}</span>
+            <h2 class="gallery-card-title h6 mb-0">{{ img.caption|default:img.get_category_display }}</h2>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card-hc text-center mx-auto" style="max-width: 560px;">
+      <i class="fa-regular fa-images feature-icon"></i>
+      <h2 class="h4 mb-2">Gallery Coming Soon</h2>
+      <p class="text-muted mb-3">Hospital photographs will appear here once they are added in the admin panel.</p>
+      <a class="btn btn-hc-outline" href="{% url 'home' %}">Back to Home</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-mint">
+  <div class="container">
+    <div class="card-hc text-center mx-auto" style="max-width: 780px;">
+      <p class="eyebrow mb-2">Visit Us</p>
+      <h2 class="section-title h3 mb-2">Book an Appointment or Visit Our Center</h2>
+      <p class="text-muted mb-4">
+        Free OPD, Free ECG &amp; Free RBS services available at Heart Care Center, Vaishali Nagar, Jaipur.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a class="btn btn-hc" href="/#contact"><i class="fa-regular fa-calendar-check me-2"></i>Book an Appointment</a>
+        <a class="btn btn-hc-outline" href="{% url 'home' %}"><i class="fa-solid fa-arrow-left me-2"></i>Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="lightbox" tabindex="-1" aria-label="Image preview">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-transparent border-0">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span id="lightboxCounter" class="text-white-50 small fw-semibold"></span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="lightbox-stage position-relative text-center">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightboxImg" class="img-fluid rounded-4 lightbox-img" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <p id="lightboxCaption" class="text-white text-center mt-3 mb-0 fw-semibold"></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

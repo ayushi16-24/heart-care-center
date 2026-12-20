@@ -7,9 +7,18 @@ from .forms import EnquiryForm
 from .models import Department, Doctor, Facility, GalleryImage, SiteStat
 
 
+def _gallery_context():
+    gallery_qs = GalleryImage.objects.filter(is_active=True)
+    active_categories = set(gallery_qs.values_list("category", flat=True))
+    return {
+        "gallery": gallery_qs,
+        "gallery_categories": [
+            (val, label) for val, label in GalleryImage.Category.choices if val in active_categories
+        ],
+    }
+
+
 def _context(enquiry_form=None):
-    gallery = GalleryImage.objects.filter(is_active=True)
-    active_categories = set(gallery.values_list("category", flat=True))
     return {
         "departments": Department.objects.filter(is_active=True),
         "doctors": Doctor.objects.filter(is_active=True),
@@ -21,16 +30,17 @@ def _context(enquiry_form=None):
         "expertise": EXPERTISE,
         "diagnostics_partner": DIAGNOSTICS_PARTNER,
         "why_choose": WHY_CHOOSE,
-        "gallery": gallery,
-        "gallery_categories": [
-            (val, label) for val, label in GalleryImage.Category.choices if val in active_categories
-        ],
+        **_gallery_context(),
         "enquiry_form": enquiry_form if enquiry_form is not None else EnquiryForm(),
     }
 
 
 def home(request):
     return render(request, "home.html", _context())
+
+
+def gallery(request):
+    return render(request, "gallery.html", _gallery_context())
 
 
 @require_POST
