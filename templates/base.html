@@ -14,7 +14,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.1.14/swiper-bundle.min.css" rel="stylesheet">
-  <link href="{% static 'css/style.css' %}?v=29" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}?v=30" rel="stylesheet">
 </head>
 <body{% if request.path == '/' %} data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0"{% endif %}>
 
@@ -55,8 +55,66 @@
 
 {% block content %}{% endblock %}
 
-<footer class="hc-footer">
+<footer class="hc-footer{% if request.path == '/' %} hc-footer-compact{% endif %}">
   <div class="container">
+    {% if request.path == '/' %}
+    <div class="row g-4 align-items-start footer-compact-grid">
+      <!-- Brand Identity -->
+      <div class="col-lg-5 col-md-6 footer-col">
+        <a class="footer-brand" href="{% url 'home' %}">
+          <img src="{% static 'images/logo-emblem.png' %}" alt="Heart Care Center Logo" class="footer-logo">
+          <div>
+            <span class="footer-title d-block">HEART CARE CENTER</span>
+            <span class="footer-brand-sub">Multispeciality Hospital Trust</span>
+          </div>
+        </a>
+        <p class="footer-desc mb-3">
+          Dedicated Cardiology &amp; Heart Care Hospital in Jaipur — offering Free OPD, Free ECG &amp; Free RBS. Your Health. Our Commitment.
+        </p>
+        <p class="footer-partner-note mb-0">
+          <i class="fa-solid fa-flask"></i>
+          <span>In tie up with B Lal Path Lab for all tests at a discounted rate.</span>
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-4 col-md-6 footer-col footer-col-divider-lg">
+        <div class="footer-heading-wrap">
+          <span class="footer-kicker">Explore</span>
+          <h6 class="footer-heading">Quick Links</h6>
+        </div>
+        <div class="footer-quick-grid">
+          <a href="{{ nav_prefix }}#about"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>About Us</a>
+          <a href="{{ nav_prefix }}#doctors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Cardiologist</a>
+          <a href="{{ nav_prefix }}#departments"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Services</a>
+          <a href="{{ nav_prefix }}#facilities"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Facilities</a>
+          <a href="{% url 'gallery' %}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Gallery</a>
+          <a href="{{ nav_prefix }}#contact"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Contact</a>
+        </div>
+      </div>
+
+      <!-- Quick Connect -->
+      <div class="col-lg-3 col-md-12 footer-col footer-col-divider-lg">
+        <div class="footer-heading-wrap">
+          <span class="footer-kicker">Connect</span>
+          <h6 class="footer-heading">Need Help?</h6>
+        </div>
+        <p class="footer-connect-text">
+          Available 24×7 for cardiac emergencies and OPD appointments at Vaishali Nagar, Jaipur.
+        </p>
+        <div class="footer-connect-actions">
+          <a class="footer-wa-btn" href="https://wa.me/{{ hospital.whatsapp }}" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <a class="footer-enquiry-link" href="#contact">
+            <span>View Numbers &amp; Map</span>
+            <i class="fa-solid fa-arrow-up ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% else %}
     <div class="row g-4 g-xl-5 footer-grid">
       <!-- Brand Identity -->
       <div class="col-md-6 col-xl-3 footer-col">
@@ -108,7 +166,7 @@
           <span class="footer-icon-badge footer-icon-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
           <address class="footer-address mb-0">{{ hospital.address }}</address>
         </div>
-        <a class="footer-directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Heart+Care+Center+Vaishali+Nagar+Jaipur">
+        <a class="footer-directions-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Heart+Care+Center+and+Multispecialty+Hospital+Trust/data=!4m7!3m6!1s0x396c4b00174dfcc9:0xdbad72579230a487!8m2!3d26.9016146!4d75.6910811!16s%2Fg%2F11njmksxp9!19sChIJyfxNFwBLbDkRh6Qwkldyrds">
           <i class="fa-solid fa-diamond-turn-right"></i>
           <span>Get Directions</span>
         </a>
@@ -138,9 +196,10 @@
       <a href="{% url 'gallery' %}">Gallery</a>
       <a href="{{ nav_prefix }}#contact">Contact</a>
     </nav>
+    {% endif %}
 
     <!-- Bottom Copyright -->
-    <div class="footer-bottom">
+    <div class="footer-bottom{% if request.path == '/' %} footer-bottom-spaced{% endif %}">
       <p class="mb-0">&copy; 2026 Heart Care Center – Multispeciality Hospital Trust. All rights reserved.</p>
     </div>
   </div>

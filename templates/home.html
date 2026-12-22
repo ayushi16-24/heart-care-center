@@ -380,19 +380,6 @@
   </div>
 </div>
 
-<section class="section emergency" id="emergency">
-  <div class="container text-center">
-    <p data-aos="fade-up" class="eyebrow">24×7</p>
-    <h2 data-aos="fade-up" class="section-title text-white">24×7 Emergency Medical Services</h2>
-    <p class="mb-4">Round-the-clock emergency care. Call us anytime.</p>
-    <div class="d-flex flex-wrap justify-content-center gap-3">
-      {% for phone in hospital.phones %}
-      <a class="btn btn-hc-light btn-lg" href="tel:{{ phone|cut:' '|cut:'-' }}"><i class="fa-solid fa-phone"></i> {{ phone }}</a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="section" id="rghs">
   <div class="container">
     <div class="row g-4 align-items-stretch">
@@ -458,7 +445,7 @@
           <div class="contact-actions-row">
             <div class="contact-directions-wrap">
               <span class="contact-info-label mb-2 d-block">Location &amp; Maps</span>
-              <a class="btn btn-hc-outline contact-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Heart+Care+Center+Vaishali+Nagar+Jaipur">
+              <a class="btn btn-hc-outline contact-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Heart+Care+Center+and+Multispecialty+Hospital+Trust/data=!4m7!3m6!1s0x396c4b00174dfcc9:0xdbad72579230a487!8m2!3d26.9016146!4d75.6910811!16s%2Fg%2F11njmksxp9!19sChIJyfxNFwBLbDkRh6Qwkldyrds">
                 <i class="fa-solid fa-diamond-turn-right me-2" aria-hidden="true"></i>Get Directions
               </a>
             </div>
